@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فحص المفتاح</title>
+<style>
+ body{background:#0b0b0d;color:#eee;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;margin:0;padding:14px 12px 40px}
+ h1{font-size:18px;margin:0 0 4px}
+ p.sub{color:#9a9a9a;font-size:13px;margin:0 0 14px;line-height:1.5}
+ .t{background:#15151a;border:1px solid #26262e;border-radius:14px;padding:12px;margin:0 0 10px}
+ .t b{display:block;font-size:13px;margin-bottom:6px;color:#ffd9c7}
+ .s{font-size:14px;font-weight:700;margin-bottom:6px}
+ .ok{color:#7ee2a8}.bad{color:#ff8f8f}
+ pre{direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.45;color:#cfcfcf;margin:0;font-family:ui-monospace,Menlo,monospace;max-height:180px;overflow:auto}
+</style></head>
+<body>
+<h1>فحص المفتاح</h1>
+<p class="sub">بتقرا المفتاح من المتصفح وبتكلم جوجل بنفس طريقة التطبيق. استنى ثانيتين وابعت صورة الشاشة.</p>
+<div id="out"></div>
+<script>
+var out=document.getElementById('out');
+function box(title){var d=document.createElement('div');d.className='t';d.innerHTML='<b>'+title+'</b><div class="s">...</div><pre></pre>';out.appendChild(d);return d;}
+function set(d,ok,status,body){var s=d.querySelector('.s');s.textContent=status;s.className='s '+(ok?'ok':'bad');d.querySelector('pre').textContent=String(body==null?'':body).slice(0,900);}
+
+// 1) كل اللى محفوظ فى المتصفح
+var keys=[],found='';
+try{
+  for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i), v=localStorage.getItem(k)||'';
+    var masked = v.length>12 ? (v.slice(0,6)+'...'+v.slice(-4)) : v;
+    keys.push(k+'  ('+v.length+')  '+masked);
+    if(/^AIza[0-9A-Za-z_-]{20,}$/.test(v.trim()) && !found){ found=v.trim(); }
+  }
+}catch(e){ keys.push('ERR '+e.message); }
+var d0=box('1 · اللى محفوظ فى المتصفح');
+set(d0,true, found?('لقيت مفتاح · بينتهى بـ '+found.slice(-4)):'مفيش مفتاح بصيغة AIza', keys.join('\n')||'(فاضى)');
+
+// 2) و3) اختبار جوجل
+function run(title,url,body){
+  var d=box(title);
+  if(!found){ set(d,false,'—','مفيش مفتاح أعمل بيه الاختبار'); return Promise.resolve(); }
+  var o={method:body?'POST':'GET',headers:{'x-goog-api-key':found}};
+  if(body){o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);}
+  return fetch(url,o).then(function(r){return r.text().then(function(t){set(d,r.ok,'HTTP '+r.status,t);});})
+  .catch(function(e){set(d,false,'فشل','FETCH ERROR: '+e.message+'\n(الطلب مخرجش من المتصفح: شبكة أو حجب)');});
+}
+var B='https://generativelanguage.googleapis.com/v1beta';
+run('2 · سؤال عادى', B+'/models/gemini-3.5-flash-lite:generateContent',{contents:[{role:'user',parts:[{text:'هاي'}]}],generationConfig:{temperature:0.7,maxOutputTokens:64}})
+.then(function(){return run('3 · موديل تانى', B+'/models/gemini-3-flash-preview:generateContent',{contents:[{role:'user',parts:[{text:'هاي'}]}],generationConfig:{temperature:0.7,maxOutputTokens:64}});});
+</script></body></html>
