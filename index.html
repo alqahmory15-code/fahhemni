@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3b2f">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="فهمنى">
+<meta name="description" content="فهمنى (Fahhemni): ترفع صفحة محاضرة PDF فتطلعلك شرح خطوة بخطوة، المصطلح بالإنجليزى وتحته الشرح بالعربى ومثال.">
+<title>فهمنى (Fahhemni) - محاضرتك تتشرح خطوة بخطوة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3d31'/%3E%3Cpath d='M7 22c2-6 4-6 6 0s4 6 6 0' stroke='%23f4f7ee' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./vendor/fonts/fonts.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2.2" y="3.2" width="19.6" height="14.4" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M5.5 20.4h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M6.6 13.2c1.4-3.6 2.6-3.6 3.8 0s2.4 3.6 3.8 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-name">فهمنى</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="icon-btn" id="btn-settings" type="button" aria-label="الإعدادات ومفتاح جيمينى" title="الإعدادات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M19.4 13.5c.1-.5.1-1 0-1.5l1.7-1.3-1.8-3.1-2 .8c-.4-.3-.9-.6-1.4-.8L15.6 5h-3.6l-.3 2.1c-.5.2-1 .5-1.4.8l-2-.8L6.5 10l1.7 1.3c-.1.5-.1 1 0 1.5L6.5 14.1l1.8 3.1 2-.8c.4.3.9.6 1.4.8l.3 2.1h3.6l.3-2.1c.5-.2 1-.5 1.4-.8l2 .8 1.8-3.1-1.7-1.4Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ============ HOME ============ -->
+  <section class="screen" id="screen-home">
+    <div class="hero">
+      <div class="hero-board" aria-hidden="true">
+        <div class="hero-board-inner">
+          <span class="hero-line">خطوة 1</span>
+          <span class="hero-term">Variable</span>
+          <span class="hero-ar">صندوق فى الذاكرة ليه اسم</span>
+        </div>
+      </div>
+      <div class="hero-text">
+        <h1>محاضرتك، حد يشرحهالك على السبورة</h1>
+        <p class="lede">ارفع صفحة الـ PDF، واختار الصفحة، وتطلعلك خطوة خطوة: المصطلح بالإنجليزى زى ما هو فى المحاضرة، وتحته الشرح بالعربى، وبعد كل خطوة مثال.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" id="btn-demo" type="button">جرّب درس جاهز (من غير نت)</button>
+          <button class="btn btn-ghost" id="btn-open-upload" type="button">ارفع محاضرة PDF</button>
+        </div>
+        <p class="key-status" id="key-status">الوضع الحى: مش متسجل مفتاح</p>
+        <p class="unlock-line">
+          <button class="link-btn" id="btn-open-unlock" type="button">عندك كود؟</button>
+          <span class="unlock-badge" id="unlock-badge">مش مفعّل بكود</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="saved-wrap" id="saved-wrap" hidden>
+      <h2 class="saved-h">دروس محفوظة على جهازك</h2>
+      <div class="saved-list" id="saved-list"></div>
+      <p class="hint">بتتفتح من غير نت.</p>
+    </div>
+
+    <ol class="how">
+      <li><strong>1</strong><span>ترفع الـ PDF أو تلصق نص الصفحة</span></li>
+      <li><strong>2</strong><span>تختار الصفحة اللى مش فاهمها</span></li>
+      <li><strong>3</strong><span>السبورة تشرح خطوة خطوة، ومثال بعد كل خطوة</span></li>
+    </ol>
+  </section>
+
+  <!-- ============ UPLOAD ============ -->
+  <section class="screen" id="screen-upload" hidden>
+    <div class="screen-head">
+      <button class="link-btn" id="btn-upload-back" type="button">← رجوع</button>
+      <h2>هات الصفحة اللى مش فاهمها</h2>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab is-on" id="tab-file" type="button" role="tab" aria-selected="true">ملف PDF</button>
+      <button class="tab" id="tab-text" type="button" role="tab" aria-selected="false">أو الصق نص</button>
+    </div>
+
+    <div id="pane-file">
+      <label class="drop" for="file-input" id="drop-zone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="drop-title">اختار ملف الـ PDF</span>
+        <span class="drop-sub">بيتقرى على تليفونك، مش بيترفع لأى سيرفر</span>
+        <input type="file" id="file-input" accept="application/pdf,.pdf" hidden>
+      </label>
+      <p class="file-info" id="file-info" hidden></p>
+      <div class="page-list" id="page-list" hidden></div>
+    </div>
+
+    <div id="pane-text" hidden>
+      <label class="field-label" for="paste-text">الصق نص الصفحة زى ما هو</label>
+      <textarea id="paste-text" rows="9" placeholder="الصق هنا نص صفحة المحاضرة..."></textarea>
+      <p class="hint">لو الـ PDF عندك صور (سكانر) والنص مش بيتقرى، الطريقة دى أنفع.</p>
+    </div>
+
+    <div class="upload-foot">
+      <p class="sel-note" id="sel-note">اختار صفحة الأول.</p>
+      <button class="btn btn-primary btn-wide" id="btn-generate" type="button" disabled>اشرح الصفحة دى</button>
+      <p class="key-warn" id="key-warn" hidden>الوضع الحى محتاج مفتاح جيمينى. <button class="link-btn" id="btn-open-settings-2" type="button">افتح الإعدادات</button></p>
+    </div>
+
+    <div class="progress" id="progress" hidden>
+      <div class="progress-bar"><span id="progress-fill"></span></div>
+      <p class="progress-text" id="progress-text" aria-live="polite">بجهز الشرح...</p>
+    </div>
+  </section>
+
+  <!-- ============ UNLOCK ============ -->
+  <section class="screen" id="screen-unlock" hidden>
+    <div class="screen-head">
+      <button class="link-btn" id="btn-unlock-back" type="button">← رجوع</button>
+      <h2>عندك كود؟</h2>
+    </div>
+    <p class="lede">الكود 15 حرف/رقم. بيتحقق منه على الجهاز من غير نت، وبيفتح الوضع الحى لحد آخر الترم اللى الكود شايله. الكود الواحد بيتستخدم مرة واحدة على الجهاز.</p>
+    <label class="field-label" for="code-input">الكود</label>
+    <input id="code-input" type="text" dir="ltr" inputmode="text" autocomplete="off" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX" maxlength="19">
+    <button class="btn btn-primary btn-wide" id="btn-activate" type="button" style="margin-top:12px">فعّل الكود</button>
+    <p class="hint" id="unlock-msg" aria-live="polite"></p>
+    <div class="unlock-state" id="unlock-state"></div>
+  </section>
+
+  <!-- ============ BOARD ============ -->
+  <section class="screen screen-board" id="screen-board" hidden>
+    <div class="board-head">
+      <button class="link-btn" id="btn-board-back" type="button">← رجوع</button>
+      <div class="board-title-wrap">
+        <h2 id="board-title">الدرس</h2>
+        <p id="board-sub" class="board-sub"></p>
+      </div>
+      <div class="board-tools">
+        <button class="chip-btn" id="btn-keep" type="button">احفظ</button>
+        <button class="chip-btn" id="btn-save" type="button">نزّل</button>
+      </div>
+    </div>
+
+    <div class="page-layout">
+      <div class="page-stage" id="page-stage">
+        <div class="page-inner" id="page-inner">
+          <img id="page-img" alt="صفحة المحاضرة" hidden>
+          <canvas id="page-canvas"></canvas>
+          <div class="hl-layer" id="hl-layer"></div>
+        </div>
+      </div>
+
+      <div class="zoom-block" id="zoom-block" hidden>
+        <div class="zoom-inner" id="zoom-inner"></div>
+      </div>
+
+      <aside class="explain" id="explain">
+        <div class="ex-top">
+          <span class="ex-term" id="ex-term"></span>
+          <span class="ex-num" id="ex-num"></span>
+          <button class="voice-btn" id="btn-voice" type="button" aria-pressed="false">اسمع</button>
+        </div>
+        <p class="ex-en" id="ex-en" dir="ltr"></p>
+        <p class="ex-ar" id="ex-ar"></p>
+        <div class="ex-example" id="ex-example" hidden>
+          <span class="ex-label">مثال</span>
+          <div id="ex-code"></div>
+          <p id="ex-note"></p>
+        </div>
+        <p class="voice-note" id="voice-note" hidden></p>
+        <div class="closing" id="closing" hidden></div>
+        <p class="board-sign">فهمنى · Fahhemni</p>
+      </aside>
+    </div>
+
+    <div class="board-foot" id="board-foot">
+      <button class="btn btn-ghost btn-sm" id="btn-prev" type="button">اللى فات</button>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <span class="counter" id="counter" aria-live="polite">خطوة 1</span>
+      <button class="btn btn-primary btn-sm" id="btn-next" type="button">الخطوة اللي بعدها</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ SETTINGS ============ -->
+<div class="modal" id="settings-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-head">
+      <h3 id="settings-title">إعدادات فهمنى</h3>
+      <button class="icon-btn" id="btn-settings-close" type="button" aria-label="اقفل">✕</button>
+    </div>
+
+    <p class="modal-note">المفتاح بيتخزن فى المتصفح بتاعك بس (localStorage)، ومش بيتبعت لأى حاجة غير سيرفرات جوجل وقت ما تطلب شرح.</p>
+
+    <label class="field-label" for="key-input">مفتاح جيمينى (Gemini API key)</label>
+    <div class="key-row">
+      <input id="key-input" type="password" inputmode="text" autocomplete="off" spellcheck="false" placeholder="AIza...">
+      <button class="icon-btn" id="btn-toggle-key" type="button" aria-label="ورينى المفتاح">👁</button>
+    </div>
+    <p class="hint">تجيب المفتاح من aistudio.google.com/apikey (مجانى للاستخدام الخفيف).</p>
+
+    <label class="field-label" for="model-input">الموديل</label>
+    <div class="key-row">
+      <input id="model-input" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="gemini-3.8-flash">
+      <button class="chip-btn" id="btn-list-models" type="button">هات المتاح</button>
+    </div>
+    <select id="model-select" hidden></select>
+
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="btn-save-settings" type="button">احفظ</button>
+      <button class="btn btn-ghost" id="btn-test-key" type="button">اختبر المفتاح</button>
+      <button class="link-btn danger" id="btn-clear-key" type="button">امسح المفتاح</button>
+    </div>
+    <p class="test-result" id="test-result" hidden></p>
+    <p class="hint">بصمة سر الأكواد: <span class="fp" id="fp-value">-</span> (لازم تبقى نفس البصمة اللى فى صفحة المولّد)</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="./license.js"></script>
+<script src="./vendor/pdf.min.js"></script>
+<script src="./demo-lesson.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
