@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3d31">
+<title>مولّد أكواد فهمنى (Fahhemni)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3d31'/%3E%3Cpath d='M7 22c2-6 4-6 6 0s4 6 6 0' stroke='%23f4f7ee' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #f5f1e6; --ink: #23291f; --ink-dim: #5c6455; --board: #1f3d31;
+    --line: rgba(35,41,31,0.14); --chalk: #f4f7ee; --warn: #8a4a1e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px 14px 40px;
+    background: var(--paper); color: var(--ink);
+    font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+    background-image: repeating-linear-gradient(0deg, rgba(35,41,31,0.035) 0 1px, transparent 1px 26px);
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--ink-dim); font-size: 13.5px; margin: 0 0 16px; }
+  .warn {
+    background: rgba(246,217,121,0.32); border: 1px solid rgba(138,74,30,0.25);
+    color: var(--warn); border-radius: 12px; padding: 11px 13px;
+    font-size: 13px; line-height: 1.85; margin: 0 0 16px;
+  }
+  .card {
+    background: #fffdf7; border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px; margin-bottom: 14px;
+  }
+  label { display: block; font-size: 13px; font-weight: 700; margin: 0 0 6px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .row > div { flex: 1 1 160px; }
+  input {
+    width: 100%; font-family: inherit; font-size: 15px; padding: 11px 12px;
+    border: 1.5px solid var(--line); border-radius: 12px; background: #fffdf7; color: var(--ink);
+  }
+  input[type="date"] { direction: ltr; text-align: left; }
+  button {
+    font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+    border-radius: 12px; border: 1.5px solid transparent; padding: 11px 16px; min-height: 46px;
+  }
+  .primary { background: var(--board); color: var(--chalk); width: 100%; margin-top: 12px; }
+  .ghost { background: #fffdf7; border-color: var(--line); color: var(--ink); }
+  .small { font-size: 12.5px; padding: 7px 10px; min-height: 34px; }
+  .meta { font-size: 12.5px; color: var(--ink-dim); margin: 8px 0 0; line-height: 1.8; }
+  .codes { display: grid; gap: 7px; margin-top: 10px; }
+  .code-row {
+    display: flex; align-items: center; gap: 8px;
+    background: #fffdf7; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
+  }
+  .code-row .idx { font-size: 12px; color: var(--ink-dim); min-width: 22px; }
+  .code-row code {
+    flex: 1 1 auto; direction: ltr; text-align: left; letter-spacing: 1px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14.5px;
+  }
+  textarea {
+    width: 100%; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px;
+    direction: ltr; text-align: left; line-height: 1.9; padding: 10px;
+    border: 1.5px solid var(--line); border-radius: 12px; background: #fffdf7; color: var(--ink);
+  }
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+    background: var(--board); color: var(--chalk); font-size: 13.5px;
+    padding: 10px 14px; border-radius: 10px; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.on { opacity: 1; }
+  .fp { font-family: ui-monospace, monospace; direction: ltr; }
+</style>
+</head>
+<body>
+<main>
+  <h1>مولّد أكواد فهمنى</h1>
+  <p class="sub">صفحة واحدة، شغالة من غير نت. تفتحها على اللابتوب أو التليفون وتطلع أكواد التفعيل.</p>
+
+  <p class="warn">
+    <strong>اقرا ده الأول:</strong> الكود بيتحقق منه على الجهاز من غير سيرفر، والسر مكتوب جوه <code>license.js</code>.
+    أى حد يعرف يفتح الملف ده يقدر يقرا السر ويطلّع أكواد بنفسه. ده بداية عملية مش حماية على نطاق واسع.
+    لما الموضوع يكبر، الحل سيرفر بيسأل عنه التطبيق.
+  </p>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label for="count">عدد الأكواد</label>
+        <input id="count" type="number" min="1" max="200" value="10" inputmode="numeric">
+      </div>
+      <div>
+        <label for="expiry">الكود شغال لحد (آخر الترم)</label>
+        <input id="expiry" type="date" value="2027-06-30">
+      </div>
+    </div>
+    <label for="label" style="margin-top:12px">اسم الدفعة (اختيارى، بيتكتب فى الملف)</label>
+    <input id="label" type="text" placeholder="مثال: ترم أول - دفعة أ">
+    <button class="primary" id="btn-gen" type="button">اعمل الأكواد</button>
+    <p class="meta" id="meta">لسه مفيش أكواد.</p>
+  </div>
+
+  <div class="card" id="out" hidden>
+    <div class="row" style="align-items:center">
+      <div style="flex:1 1 200px">
+        <strong style="font-size:14px">الأكواد جاهزة</strong>
+        <p class="meta" id="out-meta"></p>
+      </div>
+      <div style="flex:0 0 auto;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="ghost small" id="btn-copy-all" type="button">انسخ الكل</button>
+        <button class="ghost small" id="btn-download" type="button">نزّل ملف</button>
+      </div>
+    </div>
+    <div class="codes" id="codes"></div>
+    <label for="all" style="margin-top:14px">كل الأكواد كنص (لو النسخ اتمنع)</label>
+    <textarea id="all" rows="7" readonly></textarea>
+  </div>
+
+  <p class="meta">
+    بصمة السر اللى الصفحة دى شغالة بيه: <span class="fp" id="fp"></span><br>
+    لازم نفس البصمة تظهر فى إعدادات التطبيق، وإلا الأكواد مش هتتفعّل.
+  </p>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="./license.js"></script>
+<script>
+(function () {
+  'use strict';
+  var L = window.FahhemniLicense;
+  var state = { codes: [], expiry: '', label: '' };
+
+  function $(id) { return document.getElementById(id); }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast on';
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () { t.className = 'toast'; }, 2200);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallback(text); });
+    }
+    return Promise.resolve(fallback(text));
+  }
+  function fallback(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand && document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  function generate() {
+    var count = Math.max(1, Math.min(200, parseInt($('count').value, 10) || 1));
+    var val = $('expiry').value;
+    if (!val) { toast('اختار تاريخ آخر الترم.'); return; }
+    var parts = val.split('-');
+    var expiryDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    if (L.daysFromDate(expiryDate) < 0) { toast('التاريخ لازم يكون بعد 1 يناير 2026.'); return; }
+
+    state.expiry = L.isoDate(new Date(Date.UTC(expiryDate.getFullYear(), expiryDate.getMonth(), expiryDate.getDate())));
+    state.label = $('label').value.trim();
+    state.codes = [];
+    for (var i = 0; i < count; i++) { state.codes.push(L.format(L.generateCode(expiryDate))); }
+
+    $('codes').textContent = '';
+    state.codes.forEach(function (code, i) {
+      var row = document.createElement('div');
+      row.className = 'code-row';
+      var idx = document.createElement('span');
+      idx.className = 'idx';
+      idx.textContent = String(i + 1);
+      var c = document.createElement('code');
+      c.textContent = code;
+      var btn = document.createElement('button');
+      btn.className = 'ghost small';
+      btn.type = 'button';
+      btn.textContent = 'انسخ';
+      btn.addEventListener('click', function () {
+        copyText(code).then(function (ok) { toast(ok ? 'اتنسخ: ' + code : 'النسخ اتمنع، انسخه من الصندوق تحت.'); });
+      });
+      row.appendChild(idx);
+      row.appendChild(c);
+      row.appendChild(btn);
+      $('codes').appendChild(row);
+    });
+
+    $('all').value = state.codes.join('\n');
+    $('out-meta').textContent = state.codes.length + ' كود · شغالين لحد ' + state.expiry +
+      (state.label ? ' · ' + state.label : '');
+    $('meta').textContent = 'اتولّد ' + state.codes.length + ' كود، كلهم شغالين لحد ' + state.expiry + '.';
+    $('out').hidden = false;
+    toast('اتولّد ' + state.codes.length + ' كود.');
+  }
+
+  function download() {
+    var header = 'فهمنى (Fahhemni) - أكواد تفعيل' + (state.label ? ' - ' + state.label : '') +
+      '\nصالح لحد: ' + state.expiry + '\nعدد: ' + state.codes.length + '\n\n';
+    var text = header + state.codes.join('\n') + '\n';
+    var name = 'fahhemni-codes-' + state.expiry + '.txt';
+    try {
+      var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1200);
+      toast('اتنزّل ' + name);
+    } catch (e) {
+      $('all').value = text;
+      toast('التنزيل مش مدعوم هنا، النص كله فى الصندوق.');
+    }
+  }
+
+  $('fp').textContent = L.fingerprint();
+  $('btn-gen').addEventListener('click', generate);
+  $('btn-copy-all').addEventListener('click', function () {
+    if (!state.codes.length) { return; }
+    copyText(state.codes.join('\n')).then(function (ok) { toast(ok ? 'اتنسخوا كلهم.' : 'النسخ اتمنع، انسخهم من الصندوق.'); });
+  });
+  $('btn-download').addEventListener('click', download);
+})();
+</script>
+</body>
+</html>
